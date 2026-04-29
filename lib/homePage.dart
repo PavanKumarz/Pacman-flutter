@@ -221,15 +221,60 @@ class _HomepageState extends State<Homepage> {
         context: context,
         barrierDismissible: false,
         builder: (_) => AlertDialog(
-          title: const Text('Game Over'),
-          content: Text('Score: $score'),
+          backgroundColor: Colors.grey[900],
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.redAccent, width: 2),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          title: const Center(
+            child: Text(
+              'GAME OVER',
+              style: TextStyle(
+                color: Colors.redAccent,
+                fontWeight: FontWeight.bold,
+                fontSize: 28,
+                letterSpacing: 3,
+                shadows: [Shadow(blurRadius: 10, color: Colors.red)],
+              ),
+            ),
+          ),
+          content: Text(
+            'SCORE: $score',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.yellowAccent,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                restartGame();
-              },
-              child: const Text('Restart'),
+            Center(
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                  restartGame();
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.cyanAccent.withOpacity(0.2),
+                    border: Border.all(color: Colors.cyanAccent, width: 2),
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(color: Colors.cyanAccent.withOpacity(0.3), blurRadius: 10),
+                    ],
+                  ),
+                  child: const Text(
+                    'RESTART',
+                    style: TextStyle(
+                      color: Colors.cyanAccent,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 2,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),
@@ -339,17 +384,37 @@ class _HomepageState extends State<Homepage> {
 
                   if (barriers.contains(index)) {
                     return Padding(
-                      padding: const EdgeInsets.all(1),
-                      child: Container(color: Colors.blue),
+                      padding: const EdgeInsets.all(2),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.blue[800],
+                          border: Border.all(color: Colors.blueAccent.withOpacity(0.8), width: 1.5),
+                          borderRadius: BorderRadius.circular(4),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.blueAccent.withOpacity(0.5),
+                              blurRadius: 4,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                      ),
                     );
                   }
 
                   if (food.contains(index)) {
                     return Container(
-                      margin: const EdgeInsets.all(14),
-                      decoration: const BoxDecoration(
-                        color: Colors.yellow,
+                      margin: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.yellowAccent,
                         shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.orange.withOpacity(0.8),
+                            blurRadius: 10,
+                            spreadRadius: 2,
+                          )
+                        ],
                       ),
                     );
                   }
